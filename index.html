@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aeon — Prosperity</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css" />
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --surface-0: #f7f9fc; --surface-1: #faeeda; --surface-2: #ffffff;
+    --text-primary: #12233d; --text-secondary: #4b5b76; --text-muted: #8a93a6;
+    --border: #e2e6ef; --border-strong: #c7cede;
+    --accent: #854f0b; --accent-bg: #faeeda; --accent-text: #633806; --accent-fill: #ef9f27;
+    --fill-control: #e5e8f0; --radius: 8px;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:var(--surface-0); font-family:var(--font-sans); color:var(--text-primary); }
+  .app { max-width:760px; margin:0 auto; background:var(--surface-2); border:0.5px solid var(--border); border-radius:16px; padding:20px 24px 24px; }
+  p { margin:0; }
+  button { font-family:var(--font-sans); font-size:13px; padding:8px 14px; border-radius:var(--radius); border:0.5px solid var(--border-strong); background:transparent; color:var(--text-primary); cursor:pointer; }
+  button:hover { background:var(--surface-1); }
+  button:active { transform:scale(0.98); }
+  .tab-active { border:2px solid var(--accent) !important; background:var(--accent-bg) !important; color:var(--accent-text) !important; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:0.5px solid var(--border); margin-bottom:16px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand-icon { width:28px; height:28px; border-radius:6px; background:var(--accent-bg); display:flex; align-items:center; justify-content:center; }
+  .brand-icon i { font-size:16px; color:var(--accent-text); }
+  .brand-name { font-size:14px; font-weight:500; }
+  .subtle { font-size:13px; color:var(--text-secondary); margin:0 0 14px; }
+  .metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+  .metric-card { background:var(--surface-1); border-radius:var(--radius); padding:1rem; }
+  .metric-label { font-size:12px; color:var(--text-secondary); margin:0 0 4px; }
+  .metric-value { font-size:22px; font-weight:500; margin:0; }
+  .eyebrow { font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.03em; margin:0 0 8px; }
+  .rev-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .rev-label { font-size:13px; color:var(--text-secondary); width:180px; }
+  .rev-track { flex:1; height:10px; background:var(--fill-control); border-radius:4px; overflow:hidden; }
+  .rev-fill { height:100%; background:var(--accent-fill); transition:width 0.3s ease; }
+  .rev-value { font-size:12px; color:var(--text-muted); width:70px; text-align:right; }
+  .impact-box { background:var(--accent-bg); color:var(--accent-text); border-radius:var(--radius); padding:12px 14px; font-size:14px; font-weight:500; margin-top:18px; }
+  @media (max-width:600px){ .metrics-grid{ grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="ti ti-trending-up"></i></div>
+      <span class="brand-name">Aeon · Business impact</span>
+    </div>
+    <div>
+      <button id="btn-cy" class="tab-active">Current year</button>
+      <button id="btn-py">Prior year</button>
+    </div>
+  </div>
+
+  <p class="subtle">Create value for clients, Aeon and society.</p>
+
+  <div class="metrics-grid" id="metrics">
+    <div class="metric-card">
+      <p class="metric-label">ACV uplift and retention</p>
+      <p class="metric-value" data-cy="+28%" data-py="+11%">+28%</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Governance-as-a-Service revenue share</p>
+      <p class="metric-value" data-cy="14%" data-py="4%">14%</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Clients reporting KPI uplift</p>
+      <p class="metric-value" data-cy="82%" data-py="61%">82%</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Learners certified / uplifted</p>
+      <p class="metric-value" data-cy="18,400" data-py="9,700">18,400</p>
+    </div>
+  </div>
+
+  <p class="eyebrow">Revenue mix by tier</p>
+  <div id="revenue">
+    <div class="rev-row">
+      <span class="rev-label">Core LMS</span>
+      <div class="rev-track"><div class="rev-fill" style="width:52%;"></div></div>
+      <span class="rev-value">52%</span>
+    </div>
+    <div class="rev-row">
+      <span class="rev-label">LXP-Plus</span>
+      <div class="rev-track"><div class="rev-fill" style="width:34%;"></div></div>
+      <span class="rev-value">34%</span>
+    </div>
+    <div class="rev-row">
+      <span class="rev-label">AI simulation suite</span>
+      <div class="rev-track"><div class="rev-fill" style="width:14%;"></div></div>
+      <span class="rev-value">14%</span>
+    </div>
+  </div>
+
+  <div class="impact-box">Stronger businesses, sustainable growth and positive societal impact.</div>
+</div>
+
+<script>
+  var btnCy = document.getElementById('btn-cy');
+  var btnPy = document.getElementById('btn-py');
+  var values = document.querySelectorAll('#metrics .metric-value');
+  btnCy.addEventListener('click', function () {
+    btnCy.classList.add('tab-active'); btnPy.classList.remove('tab-active');
+    values.forEach(function (el) { el.textContent = el.getAttribute('data-cy'); });
+  });
+  btnPy.addEventListener('click', function () {
+    btnPy.classList.add('tab-active'); btnCy.classList.remove('tab-active');
+    values.forEach(function (el) { el.textContent = el.getAttribute('data-py'); });
+  });
+</script>
+</body>
+</html>
